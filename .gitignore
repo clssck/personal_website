@@ -1,7 +1,8 @@
 # build output
 dist/
 # generated types
-.astro/
+.svelte-kit/
+vite.config.ts.timestamp-*
 
 # dependencies
 node_modules/

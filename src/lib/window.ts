@@ -1,6 +1,6 @@
 /**
  * Geometry for the terminal window: where a drag or an edge resize may put
- * it. Pure arithmetic in viewport pixels; Terminal.astro applies the result.
+ * it. Pure arithmetic in viewport pixels; Terminal.svelte applies the result.
  */
 
 export interface Rect {

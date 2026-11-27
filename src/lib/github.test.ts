@@ -181,7 +181,7 @@ describe("fetchAllRepos", () => {
       status: 200,
       json: async () => ({ message: "oops" }),
     });
-    const nonResponse = (async () => ({})) as FetchLike;
+    const nonResponse = (async () => ({})) as unknown as FetchLike;
     for (const fn of [badJson, nonList, nonResponse]) {
       const err = await fetchAllRepos(fn).then(
         () => null,

@@ -2,7 +2,7 @@ node_modules
 dist
 .git
 .github
-.astro
+.svelte-kit
 .vscode
 .DS_Store
 *.log

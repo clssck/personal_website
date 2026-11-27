@@ -208,7 +208,7 @@ a:focus-visible {
   left: clamp(0px, 1.5vw, 36px);
   bottom: -1vh;
   height: clamp(240px, 42vh, 470px);
-  /* depth contract: #threadAnchor (Scene.astro) carries the same translateZ —
+  /* depth contract: the yarn's anchor in Scene.svelte carries the same translateZ —
      keep in sync or the yarn ball drifts from the paw at tilt extremes */
   transform: translateZ(40px);
   will-change: transform;
@@ -223,7 +223,7 @@ a:focus-visible {
   position: absolute;
   top: 0;
   /* viewport units: same full-viewport fallback as before, and still sane now
-     that .thread nests inside the zero-size #threadAnchor (JS sets px) */
+     that .thread nests inside the zero-size yarn anchor (Scene.svelte sets px) */
   left: 12vw;
   height: 65vh;
   width: 56px;
@@ -487,7 +487,7 @@ a:focus-visible {
   display: none;
 }
 /* A moved, resized or zoomed window leaves the page flow and is placed in
-   viewport coordinates; Terminal.astro sets its size and offset inline. */
+   viewport coordinates; Terminal.svelte sets its size and offset inline. */
 .term.is-floating {
   position: fixed;
   left: 0;

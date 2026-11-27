@@ -1,6 +1,6 @@
 /**
  * Pure helpers for the terminal UI — Tab interception and escaping.
- * Terminal.astro wires these to the DOM; everything here is testable
+ * Terminal.svelte wires these to the DOM; everything here is testable
  * without a browser.
  */
 import type { Completion } from "./shell/types";

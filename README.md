@@ -1,8 +1,8 @@
 # personal_website
 
 The personal site of János Földvárszki — a single page: an animated backdrop
-and a working shell you can type into. No client framework, no terminal
-emulator library; the only image is one small cat illustration.
+and a working shell you can type into. No terminal emulator library; the
+only image is one small cat illustration.
 
 ## Terminal
 
@@ -49,17 +49,18 @@ emulator library; the only image is one small cat illustration.
 
 ## Stack
 
-- [Astro](https://astro.build) (static output, no client framework runtime)
-- A "pop-up book" background diorama (`src/components/Scene.astro`): layered
+- [SvelteKit](https://svelte.dev/docs/kit) with Svelte 5: two components,
+  prerendered to static files by `adapter-static` and hydrated in the browser
+- A "pop-up book" background diorama (`src/lib/components/Scene.svelte`): layered
   elements in a CSS 3D perspective stage that tilts toward the pointer
   (parallax), with canopy blobs, drifting +/dot/sparkle canvas particles,
   depth-of-field blurred leaves, and a focal Russian Blue cat batting a
   swinging yarn thread — the technique of the zustand demo, rebuilt with
   CSS/SVG/canvas. The yarn thread is clipped outside the terminal's
   bounds (rebuilt on resize/scaling), so it can never cross the prompt
-  or output. The cat is the one raster asset (`public/cat.webp`,
+  or output. The cat is the one raster asset (`static/cat.webp`,
   AI-generated then background-removed).
-- A shell in the browser (`src/components/Terminal.astro` over
+- A shell in the browser (`src/lib/components/Terminal.svelte` over
   `src/lib/shell/`) — the centerpiece. Boots to a live native prompt with
   command history (↑/↓, draft kept) and fish-style inline autocomplete for
   commands and paths (ghost suggestion; Tab or → to accept, exact/empty
@@ -77,11 +78,8 @@ Requires [Bun](https://bun.sh) (package manager + script runner).
 ```sh
 bun install
 
-# dev server (run it in the background, then manage it)
-bunx astro dev --background   # serves http://localhost:4321
-bunx astro dev status         # is it running?
-bunx astro dev logs           # tail its logs
-bunx astro dev stop           # stop it (or `bunx astro dev --force` to replace a stale one)
+bun run dev                   # dev server on http://localhost:5173 (foreground; Ctrl+C stops it)
+bun run check                 # type-check the components and the TypeScript
 
 bun run build                 # static site -> ./dist/
 bun run preview               # preview the built site
@@ -99,10 +97,13 @@ labels and safe links.
 
 ```text
 src/
-├── pages/index.astro        # the page (wires Scene + Terminal)
-├── layouts/Base.astro       # <head>, meta/OG tags, favicon
-├── components/Scene.astro    # diorama: parallax layers, particles, cat
-├── components/Terminal.astro # terminal window: prompt, keys, output, themes, window controls
+├── app.html                  # document shell: charset, viewport, icons, the `js` class
+├── routes/+layout.svelte     # global stylesheet, title, meta/OG tags
+├── routes/+layout.ts         # prerender every route
+├── routes/+page.svelte       # the page (wires Scene + Terminal)
+├── routes/sitemap.xml/+server.ts # sitemap, prerendered to a file
+├── lib/components/Scene.svelte    # diorama: parallax layers, particles, cat
+├── lib/components/Terminal.svelte # terminal window: prompt, keys, output, themes, window controls
 ├── lib/profile.ts           # canonical identity/projects copy (SSR + shell files)
 ├── lib/github.ts            # public GitHub API: paginate, validate, cache
 ├── lib/ansi.ts              # ANSI SGR / OSC 8 → escaped HTML
@@ -117,15 +118,16 @@ src/
 └── styles/global.css        # theme tokens, layout, terminal styling
 tests/
 └── browser/terminal.browser.test.ts  # real-Chrome terminal regression
-public/
-├── favicon.ico              # legacy browser fallback
-├── favicon.svg              # JF monogram
+static/
+├── favicon.svg              # cat-face icon (vector, AI-generated)
+├── favicon.ico              # 16/32/48 px fallback, rasterised from favicon.svg
+├── apple-touch-icon.png     # 180 px home-screen icon, same drawing on a full-bleed tile
 ├── robots.txt               # crawler policy + sitemap discovery
 ├── og.png                   # social card (1200x630)
 └── cat.webp                 # focal Russian Blue cat (transparent)
 ```
 
-`@astrojs/sitemap` generates `sitemap-index.xml` and the route sitemap during the production build.
+`src/routes/sitemap.xml/+server.ts` is prerendered to `sitemap.xml` during the production build; add new pages to its `PAGES` list.
 
 ## Deploy
 
@@ -143,12 +145,13 @@ bun install && bun run build      # -> dist/
 ```
 
 Served at **ennivalo.com** and **kulcsly.uk**. Canonical / social-share URL is
-`site` in `astro.config.mjs` (`https://ennivalo.com`); identity, GitHub and
-project data live in `src/lib/profile.ts`.
+`SITE.url` in `src/lib/profile.ts` (`https://ennivalo.com`), next to the
+identity, GitHub and project data.
 
 ## Later: a blog
 
-The layout/components are already split for it. Add an Astro content collection
-(`src/content/`) and a `src/pages/blog/[...slug].astro` route reusing
-`Base.astro` — no rework of the current page needed. A `blog` command could
-even list posts in the terminal.
+The layout and components are already split for it. Add a
+`src/routes/blog/[slug]/+page.svelte` route with a `+page.ts` that loads the
+posts (Markdown through `import.meta.glob`), and list the new pages in the
+sitemap endpoint — no rework of the current page needed. A `blog` command
+could even list posts in the terminal.

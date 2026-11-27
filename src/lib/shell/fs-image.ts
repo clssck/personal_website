@@ -148,7 +148,7 @@ export function buildFsImage(
       }),
       proc: dir({
         uptime: file(uptime, { mode: 0o444 }),
-        version: file("JanOS version 1.0 (visitor@janos) (bun, astro) #1 SMP static\n", {
+        version: file("JanOS version 1.0 (visitor@janos) (bun, svelte) #1 SMP static\n", {
           mode: 0o444,
         }),
       }),

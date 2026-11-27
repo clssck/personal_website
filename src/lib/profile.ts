@@ -8,6 +8,8 @@ export const SITE = {
   name: "János Földvárszki",
   role: "Engineer",
   tagline: "I make annoying things easier.",
+  /** Primary canonical / social (OG) origin. The site is also served at kulcsly.uk. */
+  url: "https://ennivalo.com",
   githubUser: "clssck",
   githubUrl: "https://github.com/clssck",
   reposUrl: "https://github.com/clssck?tab=repositories",
@@ -82,7 +84,7 @@ export const ABOUT = [
 /** Truthful skill/tooling lines for `skills` and neofetch. */
 export const SKILLS = [
   "languages — Go · TypeScript · Python when cornered",
-  "tooling — Bun · Astro · TypeBox · Bubble Tea · SQLite",
+  "tooling — Bun · Svelte · TypeBox · Bubble Tea · SQLite",
   "habitat — obscure enterprise software, documented or not",
 ] as const;
 
